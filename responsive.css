@@ -1,0 +1,358 @@
+/* ==========================================================
+   SpeedCheck - Internet Speed Test
+   File : responsive.css
+   ========================================================== */
+
+/* ==========================
+1200px
+========================== */
+
+@media (max-width:1200px){
+
+    .app{
+
+        width:95%;
+
+    }
+
+}
+
+/* ==========================
+992px
+========================== */
+
+@media (max-width:992px){
+
+    .stats-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .results-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .usecases-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .connection-bar{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .summary-card{
+
+        flex-direction:column;
+
+        text-align:center;
+
+    }
+
+    .summary-content{
+
+        width:100%;
+
+    }
+
+}
+
+/* ==========================
+768px
+========================== */
+
+@media (max-width:768px){
+
+    .app{
+
+        width:94%;
+
+        padding:20px 0 50px;
+
+    }
+
+    .topbar{
+
+        flex-direction:column;
+
+        gap:20px;
+
+        align-items:flex-start;
+
+    }
+
+    .brand{
+
+        width:100%;
+
+        justify-content:space-between;
+
+    }
+
+    .top-actions{
+
+        width:100%;
+
+        justify-content:flex-end;
+
+    }
+
+    .gauge-wrapper{
+
+        width:300px;
+
+    }
+
+    .gauge-value{
+
+        font-size:48px;
+
+    }
+
+    .stats-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .results-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .usecases-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .phases-bar{
+
+        flex-direction:column;
+
+        gap:15px;
+
+        align-items:center;
+
+    }
+
+    .chart-header{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+    }
+
+    .action-buttons{
+
+        flex-direction:column;
+
+    }
+
+    .action-btn{
+
+        width:100%;
+
+    }
+
+    .history-panel{
+
+        width:100%;
+
+        max-width:100%;
+
+    }
+
+}
+
+/* ==========================
+576px
+========================== */
+
+@media (max-width:576px){
+
+    .brand h1{
+
+        font-size:24px;
+
+    }
+
+    .brand span{
+
+        font-size:13px;
+
+    }
+
+    .brand-icon{
+
+        width:54px;
+
+        height:54px;
+
+        font-size:20px;
+
+    }
+
+    .icon-btn{
+
+        width:44px;
+
+        height:44px;
+
+    }
+
+    .gauge-wrapper{
+
+        width:260px;
+
+    }
+
+    .gauge-value{
+
+        font-size:40px;
+
+    }
+
+    .gauge-unit{
+
+        font-size:13px;
+
+    }
+
+    .gauge-label{
+
+        font-size:14px;
+
+    }
+
+    .btn-start{
+
+        width:100%;
+
+        height:62px;
+
+        font-size:18px;
+
+    }
+
+    .results-header{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:10px;
+
+    }
+
+    .summary-card{
+
+        padding:22px;
+
+    }
+
+    .summary-icon{
+
+        width:70px;
+
+        height:70px;
+
+        font-size:28px;
+
+    }
+
+    .summary-score{
+
+        width:70px;
+
+        height:70px;
+
+        font-size:24px;
+
+    }
+
+    .history-header{
+
+        padding:18px;
+
+    }
+
+    .history-stats{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .chart-section{
+
+        padding:20px;
+
+    }
+
+    #speedChart{
+
+        height:220px;
+
+    }
+
+    .toast{
+
+        width:95%;
+
+        left:50%;
+
+    }
+
+}
+
+/* ==========================
+400px
+========================== */
+
+@media (max-width:400px){
+
+    .gauge-wrapper{
+
+        width:220px;
+
+    }
+
+    .gauge-value{
+
+        font-size:34px;
+
+    }
+
+    .stat-card{
+
+        padding:18px;
+
+    }
+
+    .result-card{
+
+        padding:18px;
+
+    }
+
+    .summary-content h3{
+
+        font-size:20px;
+
+    }
+
+    .summary-content p{
+
+        font-size:14px;
+
+    }
+
+}

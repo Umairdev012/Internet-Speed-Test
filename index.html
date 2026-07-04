@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SpeedCheck - Internet Speed Test</title>
+
+    <meta name="description"
+          content="Modern Internet Speed Test Tool">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="style.css">
+
+    <link rel="stylesheet"
+          href="responsive.css">
+
+</head>
+
+<body data-theme="light">
+
+<div class="app">
+
+<!-- =======================================
+HEADER
+======================================= -->
+
+<header class="topbar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+
+            <i class="fa-solid fa-wifi"></i>
+
+        </div>
+
+        <div>
+
+            <h1>SpeedCheck</h1>
+
+            <span>
+                Internet Speed Test
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="top-actions">
+
+        <button
+            id="historyToggle"
+            class="icon-btn"
+            title="History">
+
+            <i class="fa-solid fa-clock-rotate-left"></i>
+
+        </button>
+
+        <button
+            id="themeToggle"
+            class="icon-btn"
+            title="Dark Mode">
+
+            <i class="fa-solid fa-moon"></i>
+
+        </button>
+
+    </div>
+
+</header>
+
+<!-- =======================================
+CONNECTION BAR
+======================================= -->
+
+<section
+class="connection-bar"
+id="connectionBar">
+
+<div class="conn-item">
+
+<i class="fa-solid fa-location-dot"></i>
+
+<span id="connLocation">
+
+Detecting location...
+
+</span>
+
+</div>
+
+<div class="conn-item">
+
+<i class="fa-solid fa-building"></i>
+
+<span id="connISP">
+
+Detecting ISP...
+
+</span>
+
+</div>
+
+<div class="conn-item">
+
+<i class="fa-solid fa-network-wired"></i>
+
+<span id="connIP">
+
+—
+
+</span>
+
+</div>
+
+</section>
+
+<!-- =======================================
+GAUGE
+======================================= -->
+
+<section class="gauge-section">
+
+<div class="gauge-wrapper">
+
+<canvas
+id="speedGauge"
+width="340"
+height="220">
+
+</canvas>
+
+<div class="gauge-center">
+
+<div
+class="gauge-value"
+id="gaugeValue">
+
+0
+
+</div>
+
+<div
+class="gauge-unit"
+id="gaugeUnit">
+
+Mbps
+
+</div>
+
+<div
+class="gauge-label"
+id="gaugeLabel">
+
+Ready
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =======================================
+LIVE STATS
+======================================= -->
+
+<section class="stats-grid">
+
+<div
+class="stat-card"
+id="statPing">
+
+<div class="stat-icon ping">
+
+<i class="fa-solid fa-bullseye"></i>
+
+</div>
+
+<div
+class="stat-value"
+id="pingValue">
+
+—
+
+</div>
+
+<div class="stat-unit">
+
+MS
+
+</div>
+
+<div class="stat-title">
+
+Ping
+
+</div>
+
+</div>
+
+<div
+class="stat-card"
+id="statJitter">
+
+<div class="stat-icon jitter">
+
+<i class="fa-solid fa-wave-square"></i>
+
+</div>
+
+<div
+class="stat-value"
+id="jitterValue">
+
+—
+
+</div>
+
+<div class="stat-unit">
+
+MS
+
+</div>
+
+<div class="stat-title">
+
+Jitter
+
+</div>
+
+</div>
+
+<div
+class="stat-card"
+id="statDownload">
+
+<div class="stat-icon download">
+
+<i class="fa-solid fa-arrow-down"></i>
+
+</div>
+
+<div
+class="stat-value"
+id="downloadValue">
+
+—
+
+</div>
+
+<div class="stat-unit">
+
+Mbps
+
+</div>
+
+<div class="stat-title">
+
+Download
+
+</div>
+
+</div>
+
+<div
+class="stat-card"
+id="statUpload">
+
+<div class="stat-icon upload">
+
+<i class="fa-solid fa-arrow-up"></i>
+
+</div>
+
+<div
+class="stat-value"
+id="uploadValue">
+
+—
+
+</div>
+
+<div class="stat-unit">
+
+Mbps
+
+</div>
+
+<div class="stat-title">
+
+Upload
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =======================================
+START TEST
+======================================= -->
+
+<section class="test-section">
+
+    <button
+        id="startBtn"
+        class="btn-start">
+
+        <i
+            id="startIcon"
+            class="fa-solid fa-play">
+        </i>
+
+        <span id="startLabel">
+            Start Test
+        </span>
+
+    </button>
+
+    <p
+        id="startHint"
+        class="start-hint">
+
+        Click to measure your internet speed
+
+    </p>
+
+</section>
+
+<!-- =======================================
+PHASES
+======================================= -->
+
+<section
+    id="phasesBar"
+    class="phases-bar"
+    style="display:none;">
+
+    <div
+        id="phasePing"
+        class="phase-item">
+
+        <span class="phase-dot"></span>
+
+        <span>Ping</span>
+
+    </div>
+
+    <div
+        id="phaseDownload"
+        class="phase-item">
+
+        <span class="phase-dot"></span>
+
+        <span>Download</span>
+
+    </div>
+
+    <div
+        id="phaseUpload"
+        class="phase-item">
+
+        <span class="phase-dot"></span>
+
+        <span>Upload</span>
+
+    </div>
+
+</section>
+
+<!-- =======================================
+PROGRESS
+======================================= -->
+
+<section
+    id="progressWrap"
+    class="progress-wrap"
+    style="display:none;">
+
+    <div class="progress-bar">
+
+        <div
+            id="progressFill"
+            class="progress-fill">
+        </div>
+
+    </div>
+
+    <div
+        id="progressLabel"
+        class="progress-label">
+
+        Preparing...
+
+    </div>
+
+</section>
+
+<!-- =======================================
+RESULTS
+======================================= -->
+
+<section
+    id="resultsSection"
+    class="results-section"
+    style="display:none;">
+
+    <div class="results-header">
+
+        <h2>
+
+            <i class="fa-solid fa-chart-line"></i>
+
+            Test Results
+
+        </h2>
+
+        <span id="resultsTime">
+
+            --
+
+        </span>
+
+    </div>
+
+    <div class="results-grid">
+
+        <div class="result-card">
+
+            <span class="result-title">
+
+                Ping
+
+            </span>
+
+            <div
+                id="resPing"
+                class="result-value">
+
+                --
+
+            </div>
+
+            <div
+                id="ratingPing"
+                class="result-rating">
+
+                --
+
+            </div>
+
+        </div>
+
+        <div class="result-card">
+
+            <span class="result-title">
+
+                Jitter
+
+            </span>
+
+            <div
+                id="resJitter"
+                class="result-value">
+
+                --
+
+            </div>
+
+            <div
+                id="ratingJitter"
+                class="result-rating">
+
+                --
+
+            </div>
+
+        </div>
+
+        <div class="result-card">
+
+            <span class="result-title">
+
+                Download
+
+            </span>
+
+            <div
+                id="resDownload"
+                class="result-value">
+
+                --
+
+            </div>
+
+            <div
+                id="ratingDownload"
+                class="result-rating">
+
+                --
+
+            </div>
+
+        </div>
+
+        <div class="result-card">
+
+            <span class="result-title">
+
+                Upload
+
+            </span>
+
+            <div
+                id="resUpload"
+                class="result-value">
+
+                --
+
+            </div>
+
+            <div
+                id="ratingUpload"
+                class="result-rating">
+
+                --
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =======================================
+SUMMARY
+======================================= -->
+
+<section
+    class="summary-card">
+
+    <div class="summary-icon">
+
+        <i
+            id="summaryIcon"
+            class="fa-solid fa-wifi">
+        </i>
+
+    </div>
+
+    <div class="summary-content">
+
+        <h3
+            id="summaryTitle">
+
+            Waiting for Test
+
+        </h3>
+
+        <p
+            id="summaryDesc">
+
+            Run a speed test to analyze your internet connection.
+
+        </p>
+
+    </div>
+
+    <div
+        id="summaryScore"
+        class="summary-score">
+
+        --
+
+    </div>
+
+</section>
+
+
+
+<!-- =======================================
+USE CASES
+======================================= -->
+
+<section class="usecases-section">
+
+    <h2>
+
+        <i class="fa-solid fa-list-check"></i>
+
+        Internet Experience
+
+    </h2>
+
+    <div class="usecases-grid">
+
+        <div id="ucStreaming" class="usecase-item">
+            <span>4K Streaming</span>
+            <span class="usecase-badge">✓</span>
+        </div>
+
+        <div id="ucGaming" class="usecase-item">
+            <span>Online Gaming</span>
+            <span class="usecase-badge">✓</span>
+        </div>
+
+        <div id="ucVideo" class="usecase-item">
+            <span>Video Calls</span>
+            <span class="usecase-badge">✓</span>
+        </div>
+
+        <div id="ucBrowsing" class="usecase-item">
+            <span>Browsing</span>
+            <span class="usecase-badge">✓</span>
+        </div>
+
+        <div id="ucDownload" class="usecase-item">
+            <span>Downloads</span>
+            <span class="usecase-badge">✓</span>
+        </div>
+
+        <div id="ucSmartHome" class="usecase-item">
+            <span>Smart Home</span>
+            <span class="usecase-badge">✓</span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =======================================
+ACTION BUTTONS
+======================================= -->
+
+<section class="action-buttons">
+
+    <button id="retestBtn" class="action-btn">
+
+        <i class="fa-solid fa-rotate-right"></i>
+
+        Retest
+
+    </button>
+
+    <button id="copyBtn" class="action-btn">
+
+        <i class="fa-solid fa-copy"></i>
+
+        Copy
+
+    </button>
+
+    <button id="shareBtn" class="action-btn">
+
+        <i class="fa-solid fa-share-nodes"></i>
+
+        Share
+
+    </button>
+
+</section>
+
+<!-- =======================================
+CHART
+======================================= -->
+
+<section
+    id="chartSection"
+    class="chart-section"
+    style="display:none;">
+
+    <div class="chart-header">
+
+        <h2>
+
+            <i class="fa-solid fa-chart-area"></i>
+
+            Speed Graph
+
+        </h2>
+
+        <div class="chart-legend">
+
+            <span class="legend-item down">
+
+                <span class="legend-color"></span>
+
+                Download
+
+            </span>
+
+            <span class="legend-item up">
+
+                <span class="legend-color"></span>
+
+                Upload
+
+            </span>
+
+        </div>
+
+    </div>
+
+    <canvas
+        id="speedChart"
+        width="900"
+        height="250">
+    </canvas>
+
+</section>
+
+<!-- =======================================
+HISTORY PANEL
+======================================= -->
+
+<div
+    id="panelOverlay"
+    class="panel-overlay">
+</div>
+
+<aside
+    id="historyPanel"
+    class="history-panel">
+
+    <div class="history-header">
+
+        <h2>
+
+            <i class="fa-solid fa-clock-rotate-left"></i>
+
+            History
+
+        </h2>
+
+        <button
+            id="historyClose"
+            class="icon-btn">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+    <div
+        id="historyStats"
+        class="history-stats">
+
+        <div>
+
+            <span>Best Down</span>
+
+            <strong id="hsBestDown">—</strong>
+
+        </div>
+
+        <div>
+
+            <span>Best Up</span>
+
+            <strong id="hsBestUp">—</strong>
+
+        </div>
+
+        <div>
+
+            <span>Tests</span>
+
+            <strong id="hsTests">0</strong>
+
+        </div>
+
+        <div>
+
+            <span>Avg Down</span>
+
+            <strong id="hsAvgDown">—</strong>
+
+        </div>
+
+    </div>
+
+    <ul id="historyList"></ul>
+
+    <button
+        id="clearHistoryBtn"
+        class="danger-btn">
+
+        <i class="fa-solid fa-trash"></i>
+
+        Clear History
+
+    </button>
+
+</aside>
+
+<!-- =======================================
+TOAST
+======================================= -->
+
+<div
+    id="toast"
+    class="toast">
+
+    <i
+        id="toastIcon"
+        class="fa-solid fa-circle-check">
+    </i>
+
+    <span id="toastMsg">
+
+        Success
+
+    </span>
+
+</div>
+
+</div>
+
+<!-- =======================================
+SCRIPTS
+======================================= -->
+
+<script src="js/gauge.js"></script>
+<script src="js/history.js"></script>
+<script src="js/speedtest.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
